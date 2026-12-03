@@ -1,0 +1,40 @@
+<p appHoverColor [hoverColor] = "color"> наведи на текст мишкою </p>
+<button type="button" (click)="color = 'blue'">зробити синім</button>
+
+<h3>Калькулятор</h3>
+
+<label>
+  Початкова сума (P):
+  <input type="number" [value]="principal()" (input)="principal.set(+$any($event.target).value)" />
+</label>
+
+<label>
+  Ставка, % річних (r):
+  <input type="number" [value]="rate()" (input)="rate.set(+$any($event.target).value)" />
+</label>
+
+<label>
+  Нарахувань на рік (n):
+  <input type="number" [value]="times()" (input)="times.set(+$any($event.target).value)" />
+</label>
+
+<label>
+  Років (t):
+  <input type="number" [value]="years()" (input)="years.set(+$any($event.target).value)" />
+</label>
+
+<p>
+  Результат:
+  {{ principal() | compoundInterest: rate() / 100 : times() : years() | number: '1.2-2' }}
+</p>
+
+
+<h3>Content projection</h3>
+<app-content-projection>
+  <div class="header">div.header (ігнорується)</div>
+  <header class="container">header.container (показується)</header>
+  <main class="content">main.content (показується)</main>
+  <div class="card">div.card (ігнорується)</div>
+  <section class="container">section.container (показується)</section>
+  <div class="footer">div.footer (ігнорується)</div>
+</app-content-projection>
